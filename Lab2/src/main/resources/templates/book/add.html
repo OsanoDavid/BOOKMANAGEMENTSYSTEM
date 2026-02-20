@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<body>
+<div th:fragment="content">
+    <div class="card p-4">
+        <h4>Add New Book</h4>
+        <form th:action="@{/api/books}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Book Title</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Author</label>
+                <input type="text" name="author" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">ISBN</label>
+                <input type="text" name="isbn" class="form-control" placeholder="978..." required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input type="number" name="price" class="form-control" step="0.01" required>
+            </div>
+            <button type="submit" class="btn btn-success">Save Book</button>
+            <a th:href="@{/}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

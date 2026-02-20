@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<body>
+<div th:fragment="content">
+    <div class="card p-4">
+        <h4>Edit Book Details</h4>
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" class="form-control" th:value="${book?.title}">
+            </div>
+            <button type="submit" class="btn btn-warning">Update</button>
+            <a th:href="@{/}" class="btn btn-secondary">Back</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>
